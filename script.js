@@ -58,10 +58,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const statEl = document.querySelector(".stat-number");
   if (statEl) {
     const target = Number(statEl.dataset.target) || 0;
+    const suffix = statEl.dataset.suffix || ""; // e.g. "+" (optional)
 
     // Add the thousands separators (e.g. 3300000 -> "3,300,000").
     function formatNumber(n) {
-      return Math.round(n).toLocaleString("en-US");
+      return Math.round(n).toLocaleString("en-US") + suffix;
     }
 
     // Some people ask their device to reduce motion — show the final
