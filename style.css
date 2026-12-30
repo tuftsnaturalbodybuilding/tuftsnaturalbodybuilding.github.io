@@ -536,9 +536,6 @@ img {
   aspect-ratio: var(--ratio);
   border-radius: var(--radius);
 }
-.result-more {
-  margin: 1.5rem 0 0;
-}
 
 /* Upcoming competitions */
 /* Each competitor is a card. Inside, fields sit in a 2-column grid that
@@ -637,6 +634,10 @@ img {
   border-bottom: none;
   padding-bottom: 0;
 }
+/* A softer divider line on the dark background. */
+.section-dark .team-row {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
 .team-role {
   display: block;
   font-family: var(--font-display);
@@ -722,6 +723,14 @@ img {
   }
   .hero {
     padding: 4rem 0;
+  }
+  /* Slightly narrower hero buttons so all three fit on one row. */
+  .hero .actions {
+    gap: 0.6rem;
+  }
+  .hero .btn {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
   /* Smaller logos so more than one fits across a narrow screen. */
   .logo-item {
