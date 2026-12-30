@@ -428,6 +428,118 @@ img {
   to   { transform: translateX(-50%); }
 }
 
+/* Results */
+/* One .result per show. On wide screens the big photo sits on the left with
+   the placings and video beside it; on phones everything stacks. */
+.result {
+  display: grid;
+  /* Photo column, then everything else. This width keeps the photo about as
+     tall as the placings + video next to it, whatever the screen size. */
+  grid-template-columns: calc(154px + 29.7%) 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "photo   info"
+    "photo   video"
+    "gallery gallery";
+  gap: 1.5rem 2.5rem;
+}
+.result + .result {
+  margin-top: 4rem;
+}
+.result a {
+  color: #8fbcec;          /* lighter blue so links are easy to read on dark */
+}
+.result-info {
+  grid-area: info;
+}
+.result-person {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  margin-bottom: 0.5rem;
+}
+.result-show {
+  color: #c7cad0;
+  margin-bottom: 1.25rem;
+}
+.result-show strong {
+  color: #fff;
+  font-size: 1.1rem;
+}
+.result-photo {
+  grid-area: photo;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* fills the space evenly if you add more placings */
+  border-radius: var(--radius);
+}
+
+/* Placings. The white disc is styled like the number badge that
+   competitors wear on stage. */
+.placings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+.placings li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.placing-badge {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.result-video {
+  grid-area: video;
+  align-self: end;         /* lines the video up with the bottom of the photo */
+  margin: 0;
+}
+.result-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
+  background: #000;
+}
+.result-video figcaption {
+  color: #c7cad0;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* Row of smaller photos. Each one's width follows its --ratio (set in
+   index.html), so they all come out the same height. */
+.result-gallery {
+  grid-area: gallery;
+  display: flex;
+  gap: 0.75rem;
+}
+.result-gallery img {
+  flex: calc(var(--ratio)) 1 0;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--radius);
+}
+.result-more {
+  margin: 1.5rem 0 0;
+}
+
 /* Upcoming competitions */
 /* Each competitor is a card. Inside, fields sit in a 2-column grid that
    collapses to a single column on narrow screens (so nothing is cut off). */
@@ -474,6 +586,15 @@ img {
   height: 26px;            /* small, so it never dominates the name */
   width: auto;
   flex: 0 0 auto;
+}
+
+/* Target season, for when there's no show date yet (e.g. "Spring 2028"). */
+.comp-season {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--ink);
 }
 
 /* Days-out countdown — the value of the "Days out" field. */
@@ -560,7 +681,9 @@ img {
 }
 
 /* ---------- 5. RESPONSIVE (phones & small tablets) ---------- */
-@media (max-width: 720px) {
+/* The menu turns into the hamburger a little earlier than the rest, because
+   all the links need about 900px to fit on one line. */
+@media (max-width: 900px) {
   .nav-toggle {
     display: flex;   /* show the hamburger */
   }
@@ -591,7 +714,9 @@ img {
     margin-top: 0.75rem;
     border-bottom: none !important;
   }
+}
 
+@media (max-width: 720px) {
   .section {
     padding: 3.5rem 0;
   }
@@ -606,6 +731,27 @@ img {
   /* Slightly smaller club logo in the stat band on phones. */
   .stat-logo {
     height: 96px;
+  }
+  /* Stack each result: placings, photo, video, then the smaller photos. */
+  .result {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      "info"
+      "photo"
+      "video"
+      "gallery";
+    gap: 1.25rem;
+  }
+  .result-photo {
+    height: auto;
+  }
+  /* Two photos side by side, and the wide one gets its own row. */
+  .result-gallery {
+    flex-wrap: wrap;
+  }
+  .result-gallery img:last-child {
+    flex-basis: 100%;
   }
   /* Stack the card's fields into one column so nothing is cut off. */
   .comp-card {

@@ -52,6 +52,7 @@
       <nav id="primary-nav" class="primary-nav">
         <a href="#about">About</a>
         <a href="#what-we-do">What we do</a>
+        <a href="#results">Results</a>
         <a href="#competitions">Compete</a>
         <a href="#meetings">Meetings</a>
         <a href="#team">Team</a>
@@ -155,6 +156,66 @@
       </div>
     </section>
 
+    <!-- ================= RESULTS ================= -->
+    <!-- Dark background (".section-dark") so the stage photos stand out.
+         Each show is one <article class="result">. To add another, copy the
+         whole <article>, paste it above this one (newest first), and edit
+         the name, show, placings, photos and video. -->
+    <section id="results" class="section section-dark">
+      <div class="container">
+        <h2 class="section-title what-we-do-title">Results</h2>
+
+        <article class="result">
+
+          <div class="result-info">
+            <h3 class="result-person">Pierce Baker</h3>
+            <p class="result-show">
+              <strong>OCB Battle of the Godz</strong><br />
+              November 21, 2026 in Warwick, RI
+            </p>
+
+            <!-- One <li> per class. To add a placing, copy a line. -->
+            <ul class="placings" role="list">
+              <li><span class="placing-badge">3rd</span> Debut Classic Physique</li>
+              <li><span class="placing-badge">5th</span> Open Classic Physique, Class B</li>
+            </ul>
+          </div>
+
+          <!-- The big photo. Portrait photos (3:4) fit best here. -->
+          <img class="result-photo" src="battle-of-the-godz-2026-front.jpg" width="960" height="1280" loading="lazy"
+               alt="Pierce Baker, competitor number 18, hitting a front double biceps on stage" />
+
+          <!-- To use another video, change the ID (L-KbmwG0VJo) in both places.
+               To start partway through, add ?start=SECONDS after the ID in the
+               iframe, e.g. L-KbmwG0VJo?start=90 starts at 1:30.
+               The video plays on the live site, but shows "Error 153" if you
+               open this file straight from your computer. That's normal. -->
+          <figure class="result-video">
+            <iframe src="https://www.youtube.com/embed/L-KbmwG0VJo"
+                    title="2026 OCB Battle of the Godz, Classic and Men's Physique"
+                    loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <figcaption>Classic and Men's Physique at the show, from <a href="https://www.youtube.com/watch?v=L-KbmwG0VJo" target="_blank" rel="noopener">OCB on YouTube</a></figcaption>
+          </figure>
+
+          <!-- Smaller photos. --ratio is each photo's width / height; it keeps
+               every photo in the row the same height without cropping. -->
+          <div class="result-gallery">
+            <img style="--ratio: 720 / 960" src="battle-of-the-godz-2026-back.jpg" width="720" height="960" loading="lazy"
+                 alt="Pierce Baker hitting a back double biceps on stage" />
+            <img style="--ratio: 600 / 982" src="battle-of-the-godz-2026-medal.jpg" width="600" height="982" loading="lazy"
+                 alt="Pierce Baker on stage wearing his OCB medal" />
+            <img style="--ratio: 1000 / 977" src="battle-of-the-godz-2026-lineup.jpg" width="1000" height="977" loading="lazy"
+                 alt="Pierce Baker posing on stage beside two other competitors, all three wearing medals" />
+          </div>
+        </article>
+
+        <p class="result-more">
+          <a href="https://www.instagram.com/tuftsnaturalbodybuilding/" class="btn btn-ghost" target="_blank" rel="noopener">Follow us on Instagram</a>
+        </p>
+      </div>
+    </section>
+
     <!-- ================= UPCOMING COMPETITIONS ================= -->
     <!-- White background (just ".section", no ".section-alt").
          Each competitor is a "card". To add one, copy a whole <article>
@@ -164,46 +225,62 @@
       <div class="container">
         <h2 class="section-title">Upcoming competitions</h2>
 
-        <!-- ===== One card per competitor ===== -->
-        <!-- Copy this whole <article> to add another person.
-             - Swap the logo src for their federation (WNBF.png, INBA.png, etc.).
-             - Set their show date in data-target: "YYYY-MM-DDTHH:MM:SS"
-               (24-hour clock, local time). script.js fills in the numbers. -->
+        <!-- ===== Planning a show, but no date yet ===== -->
         <article class="comp-card">
           <div class="comp-field comp-field-name">
             <span class="comp-field-label">Competitor</span>
             <div class="comp-name">
-              <img class="comp-row-logo" src="OCB.png" alt="OCB" />
               <span class="comp-person">Pierce Baker</span>
             </div>
           </div>
 
           <div class="comp-field">
+            <span class="comp-field-label">Looking to compete</span>
+            <div class="comp-season">Spring 2028</div>
+          </div>
+        </article>
+
+        <!-- ===== Show booked? This card brings the countdown back =====
+             Copy the <article> below out of this comment, then:
+             - Swap the logo src for the federation (WNBF.png, INBA.png, etc.).
+             - Set the show date in data-target: "YYYY-MM-DDTHH:MM:SS"
+               (24-hour clock, local time). script.js fills in the numbers.
+
+        <article class="comp-card">
+          <div class="comp-field comp-field-name">
+            <span class="comp-field-label">Competitor</span>
+            <div class="comp-name">
+              <img class="comp-row-logo" src="OCB.png" alt="OCB" />
+              <span class="comp-person">Name</span>
+            </div>
+          </div>
+
+          <div class="comp-field">
             <span class="comp-field-label">Competition</span>
-            <div class="comp-value">OCB Battle of the Godz: <a href="https://ocbonline.com/events/ocb-battle-of-the-godz-pro-am-2/">Link</a></div>
+            <div class="comp-value"><a href="https://ocbonline.com/bodybuilding-events/">Show name</a></div>
           </div>
 
           <div class="comp-field">
             <span class="comp-field-label">Days out</span>
-            <div class="countdown" data-target="2026-11-21T10:00:00" role="timer" aria-label="Days until competition">
-              <span class="countdown-unit"><span class="countdown-number" data-unit="days">--</span><span class="countdown-label">d</span></span>
-              <span class="countdown-unit"><span class="countdown-number" data-unit="hours">--</span><span class="countdown-label">h</span></span>
-              <span class="countdown-unit"><span class="countdown-number" data-unit="minutes">--</span><span class="countdown-label">m</span></span>
-              <span class="countdown-unit"><span class="countdown-number" data-unit="seconds">--</span><span class="countdown-label">s</span></span>
+            <div class="countdown" data-target="2028-04-15T10:00:00" role="timer" aria-label="Days until competition">
+              <span class="countdown-unit"><span class="countdown-number" data-unit="days">0</span><span class="countdown-label">d</span></span>
+              <span class="countdown-unit"><span class="countdown-number" data-unit="hours">0</span><span class="countdown-label">h</span></span>
+              <span class="countdown-unit"><span class="countdown-number" data-unit="minutes">0</span><span class="countdown-label">m</span></span>
+              <span class="countdown-unit"><span class="countdown-number" data-unit="seconds">0</span><span class="countdown-label">s</span></span>
             </div>
           </div>
 
           <div class="comp-field">
             <span class="comp-field-label">Location</span>
-            <!-- EDIT this with the venue/city once it's confirmed. -->
-            <div class="comp-value">Warwick, RI</div>
+            <div class="comp-value">City, State</div>
           </div>
 
           <div class="comp-field comp-field-divisions">
             <span class="comp-field-label">Competing in</span>
-            <div class="comp-value">Debut Classic Physique, Novice Classic Physique, Open Classic Physique</div>
+            <div class="comp-value">Classes</div>
           </div>
         </article>
+        -->
 
       </div>
     </section>
@@ -247,6 +324,9 @@
 
         <p class="team-club-email">
           Club email: <a href="mailto:tuftsnaturalbodybuildingclub@gmail.com">tuftsnaturalbodybuildingclub@gmail.com</a>
+        </p>
+        <p class="team-club-email">
+          Instagram: <a href="https://www.instagram.com/tuftsnaturalbodybuilding/" target="_blank" rel="noopener">@tuftsnaturalbodybuilding</a>
         </p>
       </div>
     </section>
